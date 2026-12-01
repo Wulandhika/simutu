@@ -1,0 +1,802 @@
+/* =========================================
+   SIMUTU UIS - LOGIN PAGE
+========================================= */
+
+.simutu-login {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+  min-height: 100vh;
+  background: #ffffff;
+  color: #0f172a;
+  font-family: "Inter", Arial, sans-serif;
+}
+
+.simutu-login,
+.simutu-login * {
+  box-sizing: border-box;
+}
+
+.simutu-login h1,
+.simutu-login h2,
+.simutu-login h3,
+.simutu-login h4,
+.simutu-login p {
+  margin: 0;
+}
+
+.simutu-login a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.simutu-login input,
+.simutu-login button {
+  font: inherit;
+}
+
+.simutu-login button {
+  cursor: pointer;
+}
+
+.simutu-login svg {
+  flex-shrink: 0;
+}
+
+/* =========================================
+   LEFT PANEL
+========================================= */
+
+.simutu-login .login-left {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 100vh;
+  padding: 45px 55px;
+  overflow: hidden;
+  background: linear-gradient(
+    145deg,
+    #075b3d 0%,
+    #06412f 45%,
+    #03261b 100%
+  );
+  color: #ffffff;
+}
+
+.simutu-login .login-decoration-top {
+  position: absolute;
+  top: -160px;
+  right: -180px;
+  width: 500px;
+  height: 500px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.simutu-login .login-decoration-bottom {
+  position: absolute;
+  bottom: -250px;
+  left: -200px;
+  width: 650px;
+  height: 650px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* BRAND */
+
+.simutu-login .login-brand {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  z-index: 1;
+}
+
+.simutu-login .login-brand-logo {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 58px;
+  height: 58px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.simutu-login .login-brand-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.simutu-login .login-brand-heading h2 {
+  color: #ffffff;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.simutu-login .login-version {
+  padding: 4px 8px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #a7f3d0;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.simutu-login .login-brand-information p {
+  margin-top: 4px;
+  color: #c2dfd1;
+  font-size: 11px;
+}
+
+/* LEFT CONTENT */
+
+.simutu-login .login-left-content {
+  position: relative;
+  z-index: 1;
+  max-width: 630px;
+  padding: 60px 0;
+}
+
+.simutu-login .login-institution-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 14px;
+  margin-bottom: 25px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.07);
+  color: #d1fae5;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.simutu-login .login-gold-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #facc15;
+}
+
+.simutu-login .login-left-content h1 {
+  color: #ffffff;
+  font-size: clamp(32px, 3.1vw, 51px);
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  line-height: 1.25;
+}
+
+.simutu-login .login-left-description {
+  margin-top: 24px;
+  color: #c2dfd1;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+/* PPEPP */
+
+.simutu-login .login-ppepp {
+  margin-top: 40px;
+}
+
+.simutu-login .login-ppepp h3 {
+  margin-bottom: 15px;
+  color: #a7f3d0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.simutu-login .login-ppepp-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.simutu-login .login-ppepp-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 11px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.07);
+  color: #e2f5eb;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.simutu-login .login-ppepp-number {
+  display: grid;
+  place-items: center;
+  width: 23px;
+  height: 23px;
+  border-radius: 6px;
+  background: #10b981;
+  color: #032b1d;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+/* PUBLIC INFORMATION */
+
+.simutu-login .login-public-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  margin-top: 35px;
+  padding: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.simutu-login .login-public-info > svg {
+  color: #6ee7b7;
+}
+
+.simutu-login .login-public-info h4 {
+  color: #ffffff;
+  font-size: 14px;
+}
+
+.simutu-login .login-public-info p {
+  margin-top: 7px;
+  color: #c2dfd1;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.simutu-login .login-public-info a {
+  display: inline-block;
+  margin-top: 10px;
+  color: #6ee7b7;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+/* LEFT FOOTER */
+
+.simutu-login .login-left-footer {
+  position: relative;
+  z-index: 1;
+  padding-top: 23px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.simutu-login .login-left-footer p {
+  color: #a7c7b9;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.simutu-login .login-accreditation {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  color: #a7c7b9;
+  font-size: 11px;
+}
+
+/* =========================================
+   RIGHT PANEL
+========================================= */
+
+.simutu-login .login-right {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding: 95px 45px 55px;
+  background: #ffffff;
+}
+
+.simutu-login .login-back {
+  position: absolute;
+  top: 35px;
+  left: 45px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.simutu-login .login-back:hover {
+  color: #087443;
+}
+
+.simutu-login .login-form-container {
+  width: 100%;
+  max-width: 470px;
+}
+
+.simutu-login .login-form-header {
+  margin-bottom: 25px;
+}
+
+.simutu-login .login-portal-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  margin-bottom: 17px;
+  border-radius: 20px;
+  background: #ecfdf5;
+  color: #087443;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.simutu-login .login-green-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #10b981;
+}
+
+.simutu-login .login-form-header h2 {
+  color: #0f172a;
+  font-size: clamp(25px, 2.3vw, 32px);
+  font-weight: 800;
+  letter-spacing: -0.9px;
+  line-height: 1.3;
+}
+
+.simutu-login .login-form-header p {
+  margin-top: 12px;
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* SELECTED PORTAL */
+
+.simutu-login .login-selected-portal {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 20px;
+  padding: 17px;
+  border: 1px solid #bbf7d0;
+  border-radius: 11px;
+  background: #f0fdf4;
+}
+
+.simutu-login .login-selected-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 47px;
+  height: 47px;
+  border-radius: 10px;
+  background: #dcfce7;
+  color: #087443;
+}
+
+.simutu-login .login-selected-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.simutu-login .login-selected-info > span {
+  color: #087443;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+}
+
+.simutu-login .login-selected-info h3 {
+  margin-top: 4px;
+  color: #0f172a;
+  font-size: 15px;
+  font-weight: 750;
+  line-height: 1.5;
+}
+
+.simutu-login .login-selected-info p {
+  margin-top: 3px;
+  color: #087443;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.simutu-login .login-selected-info small {
+  display: block;
+  margin-top: 4px;
+  color: #64748b;
+  font-size: 11px;
+}
+
+.simutu-login .login-change-portal {
+  padding: 7px 10px;
+  border: 1px solid #bbf7d0;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #087443;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.simutu-login .login-general-portal {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 15px;
+  margin-bottom: 20px;
+  border: 1px solid #dce3eb;
+  border-radius: 10px;
+  background: #f8fafc;
+  color: #087443;
+}
+
+.simutu-login .login-general-portal strong {
+  color: #334155;
+  font-size: 13px;
+}
+
+.simutu-login .login-general-portal p {
+  margin-top: 5px;
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* DEVELOPMENT NOTICE */
+
+.simutu-login .login-development-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 11px 13px;
+  margin-bottom: 20px;
+  border: 1px solid #fde68a;
+  border-radius: 8px;
+  background: #fffbeb;
+  color: #92400e;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* ALERTS */
+
+.simutu-login .login-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 13px;
+  margin-bottom: 17px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.simutu-login .login-alert-error {
+  border-color: #fecaca;
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.simutu-login .login-alert-info {
+  border-color: #bfdbfe;
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.simutu-login .login-alert a {
+  text-decoration: underline;
+}
+
+/* FORM */
+
+.simutu-login .login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.simutu-login .login-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.simutu-login .login-form-group > label {
+  color: #334155;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.4px;
+}
+
+.simutu-login .login-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 51px;
+  border: 1px solid #dce3eb;
+  border-radius: 9px;
+  background: #f8fafc;
+  transition: 0.2s;
+}
+
+.simutu-login .login-input-wrapper:focus-within {
+  border-color: #10b981;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+}
+
+.simutu-login .login-input-icon {
+  position: absolute;
+  left: 15px;
+  color: #94a3b8;
+  pointer-events: none;
+}
+
+.simutu-login .login-input-wrapper input {
+  width: 100%;
+  min-width: 0;
+  padding: 15px 45px;
+  border: none;
+  outline: none;
+  border-radius: 9px;
+  background: transparent;
+  color: #0f172a;
+  font-size: 13px;
+}
+
+.simutu-login .login-input-wrapper input::placeholder {
+  color: #94a3b8;
+}
+
+.simutu-login .login-password-toggle {
+  position: absolute;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: none;
+  background: transparent;
+  color: #64748b;
+}
+
+/* OPTIONS */
+
+.simutu-login .login-options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.simutu-login .login-remember {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.simutu-login .login-remember input {
+  width: 15px;
+  height: 15px;
+  accent-color: #087443;
+}
+
+.simutu-login .login-forgot-password {
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #087443;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.simutu-login .login-forgot-password:hover {
+  text-decoration: underline;
+}
+
+/* SUBMIT */
+
+.simutu-login .login-submit-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 51px;
+  padding: 13px 20px;
+  border: none;
+  border-radius: 9px;
+  background: #087443;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  transition: 0.2s;
+}
+
+.simutu-login .login-submit-button:hover {
+  background: #065c35;
+  box-shadow: 0 5px 15px rgba(8, 116, 67, 0.18);
+}
+
+.simutu-login .login-submit-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* SSO */
+
+.simutu-login .login-divider {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin: 25px 0;
+}
+
+.simutu-login .login-divider > span {
+  flex: 1;
+  height: 1px;
+  background: #e2e8f0;
+}
+
+.simutu-login .login-divider p {
+  color: #94a3b8;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.simutu-login .login-sso-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px;
+  border: 1px solid #dce3eb;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 650;
+  transition: 0.2s;
+}
+
+.simutu-login .login-sso-button:hover {
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+  color: #087443;
+}
+
+/* FOOTER */
+
+.simutu-login .login-form-footer {
+  margin-top: 28px;
+  text-align: center;
+}
+
+.simutu-login .login-form-footer > p {
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.simutu-login .login-helpdesk {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 17px;
+  color: #64748b;
+  font-size: 11px;
+}
+
+.simutu-login .login-helpdesk a {
+  color: #087443;
+  font-weight: 700;
+}
+
+.simutu-login button:focus-visible,
+.simutu-login a:focus-visible {
+  outline: 3px solid #34d399;
+  outline-offset: 3px;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1100px) {
+  .simutu-login .login-left {
+    padding: 35px;
+  }
+
+  .simutu-login .login-right {
+    padding-left: 35px;
+    padding-right: 35px;
+  }
+
+  .simutu-login .login-back {
+    left: 35px;
+  }
+}
+
+@media (max-width: 850px) {
+  .simutu-login {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .simutu-login .login-left {
+    min-height: auto;
+    padding: 30px;
+  }
+
+  .simutu-login .login-left-content {
+    padding: 40px 0;
+  }
+
+  .simutu-login .login-left-content h1 {
+    font-size: 34px;
+  }
+
+  .simutu-login .login-right {
+    padding: 90px 30px 50px;
+  }
+
+  .simutu-login .login-back {
+    top: 30px;
+    left: 30px;
+  }
+}
+
+@media (max-width: 480px) {
+  .simutu-login .login-left {
+    padding: 24px;
+  }
+
+  .simutu-login .login-left-content h1 {
+    font-size: 28px;
+    letter-spacing: -0.7px;
+  }
+
+  .simutu-login .login-left-description {
+    font-size: 13px;
+  }
+
+  .simutu-login .login-brand-heading h2 {
+    font-size: 18px;
+  }
+
+  .simutu-login .login-right {
+    padding: 80px 22px 40px;
+  }
+
+  .simutu-login .login-back {
+    left: 22px;
+  }
+
+  .simutu-login .login-selected-portal {
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .simutu-login .login-selected-info h3 {
+    font-size: 13px;
+  }
+}

@@ -1,0 +1,1761 @@
+/* =========================================
+   SIMUTU UIS - LANDING PAGE
+========================================= */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body:has(.simutu-landing) {
+  margin: 0;
+  display: block;
+}
+
+#root:has(.simutu-landing) {
+  width: 100%;
+  max-width: none;
+  padding: 0;
+  margin: 0;
+}
+
+.simutu-landing {
+  --lp-primary: #087443;
+  --lp-dark: #043b29;
+  --lp-green: #10b981;
+  --lp-gold: #eab308;
+  --lp-text: #0f172a;
+  --lp-muted: #64748b;
+  --lp-border: #e2e8f0;
+
+  width: 100%;
+  min-height: 100vh;
+  background: #ffffff;
+  color: var(--lp-text);
+  font-family: "Inter", "Segoe UI", sans-serif;
+  text-align: left;
+  line-height: 1.6;
+}
+
+.simutu-landing *,
+.simutu-landing *::before,
+.simutu-landing *::after {
+  box-sizing: border-box;
+}
+
+.simutu-landing h1,
+.simutu-landing h2,
+.simutu-landing h3,
+.simutu-landing h4,
+.simutu-landing p {
+  margin: 0;
+}
+
+.simutu-landing a {
+  text-decoration: none;
+}
+
+.simutu-landing button,
+.simutu-landing input {
+  font: inherit;
+}
+
+.simutu-landing button {
+  cursor: pointer;
+}
+
+.simutu-landing button:focus-visible,
+.simutu-landing a:focus-visible,
+.simutu-landing summary:focus-visible {
+  outline: 3px solid #34d399;
+  outline-offset: 4px;
+}
+
+.simutu-landing section,
+.simutu-landing footer {
+  scroll-margin-top: 90px;
+}
+
+.simutu-landing .lp-container {
+  width: 100%;
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 0 35px;
+}
+
+.simutu-landing .lp-section {
+  padding: 90px 0;
+}
+
+/* =========================================
+   NAVBAR
+========================================= */
+
+.simutu-landing .lp-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  box-shadow: 0 3px 18px rgba(15, 23, 42, 0.04);
+}
+
+.simutu-landing .lp-nav-inner {
+  min-height: 85px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+}
+
+.simutu-landing .lp-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  color: #0f172a;
+}
+
+/* LOGO RESMI UIS */
+
+.simutu-landing .lp-logo {
+  width: 72px;
+  height: 72px;
+  min-width: 72px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
+  margin: 0;
+
+  background: transparent;
+  border: none;
+  overflow: visible;
+}
+
+.simutu-landing .lp-logo img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+
+  object-fit: contain;
+  object-position: center;
+
+  transform: none;
+  filter: none;
+
+  margin: 0;
+  padding: 0;
+}
+
+.simutu-landing .lp-brand-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  line-height: 1.3;
+}
+
+.simutu-landing .lp-brand small {
+  display: block;
+  margin-top: 4px;
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.simutu-landing .lp-version {
+  padding: 3px 7px;
+  border-radius: 5px;
+  background: #dcfce7;
+  color: #087443;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.simutu-landing .lp-nav-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 23px;
+}
+
+.simutu-landing .lp-nav-links a {
+  position: relative;
+  padding: 10px 0;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.simutu-landing .lp-nav-links a:hover {
+  color: #087443;
+}
+
+.simutu-landing .lp-nav-links a::after {
+  content: "";
+  position: absolute;
+  bottom: 2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #087443;
+  transition: width 0.2s ease;
+}
+
+.simutu-landing .lp-nav-links a:hover::after {
+  width: 100%;
+}
+
+.simutu-landing .lp-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+}
+
+.simutu-landing .lp-help {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.simutu-landing .lp-menu-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  color: #087443;
+  background: #f0fdf4;
+  border: 1px solid #d1fae5;
+  border-radius: 9px;
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.simutu-landing .lp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  min-height: 44px;
+  padding: 11px 21px;
+
+  border: 1px solid transparent;
+  border-radius: 9px;
+
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.5;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.simutu-landing .lp-btn-primary {
+  background: #087443;
+  color: #ffffff;
+  border-color: #087443;
+}
+
+.simutu-landing .lp-btn-primary:hover {
+  background: #065c35;
+  border-color: #065c35;
+  box-shadow: 0 5px 15px rgba(8, 116, 67, 0.18);
+}
+
+.simutu-landing .lp-btn-bright {
+  background: #34d399;
+  border-color: #34d399;
+  color: #032b1d;
+}
+
+.simutu-landing .lp-btn-bright:hover {
+  background: #6ee7b7;
+  transform: translateY(-2px);
+}
+
+.simutu-landing .lp-btn-outline {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.simutu-landing .lp-btn-outline:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.simutu-landing .lp-btn-light {
+  background: #ecfdf5;
+  color: #087443;
+  border-color: #bbf7d0;
+}
+
+.simutu-landing .lp-btn-light:hover {
+  background: #dcfce7;
+}
+
+/* =========================================
+   HERO VIDEO BACKGROUND
+========================================= */
+
+.simutu-landing .lp-hero {
+  position: relative;
+  isolation: isolate;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 700px;
+  padding: 95px 0 125px;
+
+  overflow: hidden;
+
+  background: linear-gradient(
+    135deg,
+    #0b6545,
+    #032b1d
+  );
+
+  color: #ffffff;
+}
+
+.simutu-landing .lp-hero-video-wrapper {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.simutu-landing .lp-hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  pointer-events: none;
+}
+
+.simutu-landing .lp-hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+
+  background: linear-gradient(
+    180deg,
+    rgba(3, 35, 24, 0.65) 0%,
+    rgba(3, 35, 24, 0.48) 40%,
+    rgba(3, 35, 24, 0.70) 75%,
+    rgba(3, 35, 24, 0.92) 100%
+  );
+}
+
+.simutu-landing .lp-hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+.simutu-landing .lp-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 9px 18px;
+  margin-bottom: 25px;
+  color: #ecfdf5;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 50px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.simutu-landing .lp-hero-eyebrow {
+  margin-bottom: 18px;
+  color: #fde68a;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.simutu-landing .lp-hero h1 {
+  max-width: 1150px;
+  margin: 0 auto;
+  color: #ffffff;
+  font-size: clamp(38px, 5vw, 72px);
+  font-weight: 800;
+  line-height: 1.13;
+  letter-spacing: -2px;
+  text-shadow: 0 4px 25px rgba(0, 0, 0, 0.35);
+}
+
+.simutu-landing .lp-hero h1 span {
+  display: block;
+  margin-top: 12px;
+  color: #6ee7b7;
+  font-size: clamp(34px, 4.5vw, 65px);
+}
+
+.simutu-landing .lp-hero-line {
+  width: 75px;
+  height: 4px;
+  margin: 27px auto;
+  background: #eab308;
+  border-radius: 5px;
+}
+
+.simutu-landing .lp-hero-description {
+  max-width: 790px;
+  margin: 0 auto;
+  color: #f1f5f9;
+  font-size: 17px;
+  line-height: 1.9;
+  font-weight: 400;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.simutu-landing .lp-hero-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 34px;
+}
+
+.simutu-landing .lp-hero-actions .lp-btn {
+  min-height: 52px;
+  padding: 14px 25px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+.simutu-landing .lp-hero-actions .lp-btn-bright {
+  box-shadow: 0 8px 25px rgba(16, 185, 129, 0.2);
+}
+
+.simutu-landing .lp-hero-caption {
+  margin-top: 30px;
+  color: #d1fae5;
+  font-size: 11px;
+  letter-spacing: 0.7px;
+}
+
+.simutu-landing .lp-video-control {
+  position: absolute;
+  bottom: 65px;
+  right: 35px;
+  z-index: 3;
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 10px 16px;
+
+  background: rgba(0, 0, 0, 0.35);
+  color: #ffffff;
+
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 30px;
+
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.simutu-landing .lp-video-control:hover {
+  background: rgba(0, 0, 0, 0.65);
+}
+
+.simutu-landing .lp-video-label {
+  position: absolute;
+  left: 35px;
+  bottom: 75px;
+  z-index: 2;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.8px;
+}
+
+.simutu-landing .lp-hero::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  z-index: 2;
+
+  background: linear-gradient(
+    90deg,
+    #087443,
+    #eab308,
+    #087443
+  );
+}
+
+/* =========================================
+   STATISTIK
+========================================= */
+
+.simutu-landing .lp-statistics-section {
+  position: relative;
+  z-index: 5;
+  margin-top: -42px;
+}
+
+.simutu-landing .lp-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 28px 18px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  box-shadow: 0 12px 40px rgba(15, 23, 42, 0.09);
+}
+
+.simutu-landing .lp-stat {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  padding: 10px 20px;
+  border-right: 1px solid #e2e8f0;
+}
+
+.simutu-landing .lp-stat:last-child {
+  border-right: none;
+}
+
+.simutu-landing .lp-stat-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  color: #087443;
+  background: #dcfce7;
+  border-radius: 13px;
+}
+
+.simutu-landing .lp-stat-icon.gold {
+  color: #a16207;
+  background: #fef3c7;
+}
+
+.simutu-landing .lp-stat strong {
+  display: block;
+  color: #064e3b;
+  font-size: clamp(19px, 2vw, 29px);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.simutu-landing .lp-stat span {
+  display: block;
+  margin-top: 5px;
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+/* =========================================
+   SECTION HEADING
+========================================= */
+
+.simutu-landing .lp-section-heading {
+  max-width: 850px;
+  margin: 0 auto 48px;
+  text-align: center;
+}
+
+.simutu-landing .lp-label {
+  display: inline-block;
+  padding: 6px 15px;
+  margin-bottom: 16px;
+  background: #dcfce7;
+  color: #087443;
+  border-radius: 50px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+}
+
+.simutu-landing .lp-section-heading h2 {
+  color: #0f172a;
+  font-size: clamp(28px, 3vw, 42px);
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -1.3px;
+}
+
+.simutu-landing .lp-section-heading h2 span {
+  color: #087443;
+}
+
+.simutu-landing .lp-section-heading p {
+  max-width: 780px;
+  margin: 20px auto 0;
+  color: #64748b;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.simutu-landing .lp-demo-note {
+  display: block;
+  margin-top: 12px;
+  color: #64748b;
+  font-size: 11px;
+}
+
+/* =========================================
+   TENTANG SPMI
+========================================= */
+
+.simutu-landing .lp-about {
+  background: #ffffff;
+}
+
+.simutu-landing .lp-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.simutu-landing .lp-feature-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 30px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 17px;
+  overflow: hidden;
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.simutu-landing .lp-feature-card:hover {
+  transform: translateY(-5px);
+  border-color: #a7f3d0;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.07);
+}
+
+.simutu-landing .lp-feature-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.simutu-landing .lp-icon-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 55px;
+  height: 55px;
+  flex-shrink: 0;
+  color: #087443;
+  background: #dcfce7;
+  border-radius: 13px;
+}
+
+.simutu-landing .lp-feature-number {
+  color: #dbe7df;
+  font-size: 38px;
+  font-weight: 800;
+}
+
+.simutu-landing .lp-feature-card h3 {
+  margin: 23px 0 12px;
+  color: #0f172a;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.simutu-landing .lp-feature-card p {
+  margin-bottom: 15px;
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.simutu-landing .lp-feature-line {
+  width: 45px;
+  height: 3px;
+  margin-top: auto;
+  background: #10b981;
+  border-radius: 5px;
+}
+
+/* =========================================
+   SIKLUS PPEPP
+========================================= */
+
+.simutu-landing .lp-ppepp {
+  background: #f5f8f6;
+  border-top: 1px solid #e8eeea;
+  border-bottom: 1px solid #e8eeea;
+}
+
+.simutu-landing .lp-stage-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.simutu-landing .lp-stage-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 350px;
+  padding: 23px 20px;
+  background: #ffffff;
+  border: 1px solid #dce5df;
+  border-top: 4px solid #087443;
+  border-radius: 14px;
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.simutu-landing .lp-stage-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 25px rgba(15, 23, 42, 0.07);
+}
+
+.simutu-landing .lp-stage-card:nth-child(3) {
+  border-top-color: #eab308;
+}
+
+.simutu-landing .lp-stage-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.simutu-landing .lp-stage-number {
+  color: #cbded3;
+  font-size: 35px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.simutu-landing .lp-stage-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 45px;
+  height: 45px;
+  color: #087443;
+  background: #dcfce7;
+  border-radius: 10px;
+}
+
+.simutu-landing .lp-stage-status {
+  align-self: flex-start;
+  margin-bottom: 12px;
+  padding: 4px 8px;
+  background: #fef3c7;
+  color: #a16207;
+  border-radius: 5px;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.simutu-landing .lp-stage-card h3 {
+  margin-bottom: 12px;
+  color: #0f172a;
+  font-size: 18px;
+  font-weight: 750;
+}
+
+.simutu-landing .lp-stage-card p {
+  margin-bottom: 22px;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.simutu-landing .lp-stage-output {
+  margin-top: auto;
+  padding: 12px;
+  background: #f0fdf4;
+  border-radius: 8px;
+}
+
+.simutu-landing .lp-stage-output small {
+  display: block;
+  margin-bottom: 5px;
+  color: #087443;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+}
+
+.simutu-landing .lp-stage-output strong {
+  display: block;
+  color: #334155;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.simutu-landing .lp-stage-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  margin-top: 17px;
+  padding: 10px 0 0;
+  background: transparent;
+  color: #087443;
+  border: none;
+  border-top: 1px solid #e2e8f0;
+  border-radius: 0;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.simutu-landing .lp-stage-button:hover {
+  color: #10b981;
+}
+
+/* BANNER PUBLIK */
+
+.simutu-landing .lp-public-banner {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-top: 35px;
+  padding: 27px 30px;
+  color: #ffffff;
+  background: linear-gradient(
+    110deg,
+    #065f46,
+    #043b29
+  );
+  border-radius: 15px;
+}
+
+.simutu-landing .lp-public-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.12);
+  color: #6ee7b7;
+  border-radius: 14px;
+}
+
+.simutu-landing .lp-public-banner h3 {
+  margin-bottom: 6px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.simutu-landing .lp-public-banner p {
+  color: #d1fae5;
+  font-size: 13px;
+}
+
+.simutu-landing .lp-public-banner .lp-btn {
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+/* =========================================
+   AGENDA MUTU
+========================================= */
+
+.simutu-landing .lp-agenda {
+  background: #ffffff;
+}
+
+.simutu-landing .lp-agenda-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.simutu-landing .lp-agenda-card {
+  padding: 25px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 15px;
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.simutu-landing .lp-agenda-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.07);
+}
+
+.simutu-landing .lp-agenda-top {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  margin-bottom: 20px;
+}
+
+.simutu-landing .lp-date-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  min-height: 85px;
+  flex-shrink: 0;
+  background: #ecfdf5;
+  color: #087443;
+  border: 1px solid #d1fae5;
+  border-radius: 11px;
+}
+
+.simutu-landing .lp-date-box strong {
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.simutu-landing .lp-date-box span {
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.simutu-landing .lp-date-box small {
+  font-size: 10px;
+}
+
+.simutu-landing .lp-agenda-card h3 {
+  margin-top: 8px;
+  color: #0f172a;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.simutu-landing .lp-agenda-card p {
+  margin-bottom: 20px;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.simutu-landing .lp-agenda-meta {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 10px;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.simutu-landing .lp-agenda-meta svg {
+  flex-shrink: 0;
+  color: #087443;
+}
+
+/* =========================================
+   PORTAL AKSES
+========================================= */
+
+.simutu-landing .lp-portal {
+  background-color: #f8fafc;
+  background-image: radial-gradient(
+    #dce5e1 0.8px,
+    transparent 0.8px
+  );
+  background-size: 22px 22px;
+}
+
+.simutu-landing .lp-search-box {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  max-width: 850px;
+  min-height: 58px;
+  margin: 0 auto 40px;
+  padding: 12px 18px;
+  color: #94a3b8;
+  background: #ffffff;
+  border: 1px solid #dce3eb;
+  border-radius: 11px;
+  box-shadow: 0 4px 15px rgba(15, 23, 42, 0.03);
+}
+
+.simutu-landing .lp-search-box:focus-within {
+  border-color: #10b981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+}
+
+.simutu-landing .lp-search-box input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  padding: 5px 0;
+  color: #0f172a;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: 14px;
+}
+
+.simutu-landing .lp-search-box input::placeholder {
+  color: #94a3b8;
+}
+
+.simutu-landing .lp-search-count {
+  flex-shrink: 0;
+  padding: 5px 10px;
+  color: #64748b;
+  background: #f1f5f9;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.simutu-landing .lp-clear-search {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px;
+  color: #64748b;
+  background: transparent;
+  border: none;
+}
+
+.simutu-landing .lp-portal-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
+}
+
+.simutu-landing .lp-portal-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 270px;
+  padding: 25px;
+  background: #ffffff;
+  border: 1px solid #dce3eb;
+  border-radius: 15px;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.03);
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.simutu-landing .lp-portal-card:hover {
+  transform: translateY(-4px);
+  border-color: #a7d9bf;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.07);
+}
+
+.simutu-landing .lp-portal-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.simutu-landing .lp-portal-card h3 {
+  margin-bottom: 10px;
+  color: #0f172a;
+  font-size: 18px;
+  font-weight: 750;
+  line-height: 1.5;
+}
+
+.simutu-landing .lp-portal-card p {
+  margin-bottom: 22px;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.simutu-landing .lp-portal-button {
+  justify-content: space-between;
+  width: 100%;
+  margin-top: auto;
+}
+
+/* KATEGORI PORTAL */
+
+.simutu-landing .lp-category {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 10px;
+  border: 1px solid transparent;
+  border-radius: 30px;
+  font-size: 10px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.simutu-landing .lp-category.green,
+.simutu-landing .lp-icon-box.green {
+  background: #dcfce7;
+  color: #087443;
+}
+
+.simutu-landing .lp-category.gray,
+.simutu-landing .lp-icon-box.gray {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.simutu-landing .lp-category.blue,
+.simutu-landing .lp-icon-box.blue {
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.simutu-landing .lp-category.purple,
+.simutu-landing .lp-icon-box.purple {
+  background: #f3e8ff;
+  color: #7e22ce;
+}
+
+/* PROGRAM STUDI */
+
+.simutu-landing .lp-programs {
+  margin-bottom: 18px;
+  padding: 10px 13px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
+
+.simutu-landing .lp-programs summary {
+  color: #087443;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.simutu-landing .lp-programs ul {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.simutu-landing .lp-programs li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #475569;
+  font-size: 12px;
+}
+
+.simutu-landing .lp-programs li svg {
+  flex-shrink: 0;
+  color: #087443;
+}
+
+/* PENCARIAN KOSONG */
+
+.simutu-landing .lp-empty {
+  padding: 50px 25px;
+  color: #94a3b8;
+  background: #ffffff;
+  border: 1px dashed #cbd5e1;
+  border-radius: 15px;
+  text-align: center;
+}
+
+.simutu-landing .lp-empty h3 {
+  margin: 15px 0 8px;
+  color: #0f172a;
+}
+
+.simutu-landing .lp-empty p {
+  margin-bottom: 20px;
+  color: #64748b;
+}
+
+/* KEAMANAN */
+
+.simutu-landing .lp-security {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  max-width: 1100px;
+  margin: 40px auto 0;
+  padding: 22px 25px;
+  background: #ffffff;
+  border: 1px solid #dce3eb;
+  border-radius: 13px;
+}
+
+.simutu-landing .lp-security-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.simutu-landing .lp-security-text h4 {
+  margin-bottom: 5px;
+  color: #0f172a;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.simutu-landing .lp-security-text p {
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.simutu-landing .lp-footer {
+  padding: 60px 0 0;
+  color: #d1fae5;
+  background: #032b1d;
+  border-top: 4px solid #eab308;
+}
+
+.simutu-landing .lp-footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 0.8fr 1fr 1.1fr;
+  gap: 40px;
+  padding-bottom: 45px;
+}
+
+.simutu-landing .lp-footer .lp-logo {
+  width: 70px;
+  height: 70px;
+  min-width: 70px;
+  padding: 5px;
+  background: #ffffff;
+  border-radius: 12px;
+}
+
+.simutu-landing .lp-footer .lp-brand strong {
+  display: block;
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.simutu-landing .lp-footer .lp-brand small {
+  color: #a7c7b7;
+  font-size: 11px;
+}
+
+.simutu-landing .lp-footer-about p {
+  margin-top: 22px;
+  color: #a7c7b7;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.simutu-landing .lp-footer-column {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 13px;
+}
+
+.simutu-landing .lp-footer-column h4 {
+  margin-bottom: 8px;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.simutu-landing .lp-footer-column a {
+  color: #a7c7b7;
+  font-size: 13px;
+}
+
+.simutu-landing .lp-footer-column a:hover {
+  color: #6ee7b7;
+}
+
+.simutu-landing .lp-footer-contact {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: #a7c7b7;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.simutu-landing .lp-footer-contact svg {
+  flex-shrink: 0;
+  color: #6ee7b7;
+}
+
+.simutu-landing .lp-footer-column .lp-btn-bright {
+  margin-top: 10px;
+  color: #032b1d;
+}
+
+.simutu-landing .lp-footer-column .lp-btn-bright:hover {
+  color: #032b1d;
+}
+
+.simutu-landing .lp-footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 23px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  color: #a7c7b7;
+  font-size: 11px;
+}
+
+/* =========================================
+   RESPONSIVE LAPTOP
+========================================= */
+
+@media (max-width: 1250px) {
+  .simutu-landing .lp-help {
+    display: none;
+  }
+
+  .simutu-landing .lp-nav-links {
+    gap: 18px;
+  }
+
+  .simutu-landing .lp-stage-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .simutu-landing .lp-stage-card {
+    min-height: 310px;
+  }
+}
+
+/* =========================================
+   RESPONSIVE TABLET
+========================================= */
+
+@media (max-width: 1024px) {
+  .simutu-landing .lp-container {
+    padding: 0 25px;
+  }
+
+  .simutu-landing .lp-logo {
+    width: 62px;
+    height: 62px;
+    min-width: 62px;
+  }
+
+  .simutu-landing .lp-menu-toggle {
+    display: flex;
+  }
+
+  .simutu-landing .lp-nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 15px 25px;
+    background: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    box-shadow: 0 12px 20px rgba(15, 23, 42, 0.08);
+  }
+
+  .simutu-landing .lp-nav-links.open {
+    display: flex;
+  }
+
+  .simutu-landing .lp-nav-links a {
+    padding: 13px 10px;
+  }
+
+  .simutu-landing .lp-nav-links a::after {
+    display: none;
+  }
+
+  .simutu-landing .lp-hero {
+    min-height: 650px;
+  }
+
+  .simutu-landing .lp-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .simutu-landing .lp-stat:nth-child(2) {
+    border-right: none;
+  }
+
+  .simutu-landing .lp-stat {
+    justify-content: flex-start;
+    padding-left: 30px;
+  }
+
+  .simutu-landing .lp-portal-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .simutu-landing .lp-footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .simutu-landing .lp-feature-card {
+    padding: 23px;
+  }
+}
+
+/* =========================================
+   RESPONSIVE MOBILE
+========================================= */
+
+@media (max-width: 768px) {
+  .simutu-landing .lp-container {
+    padding: 0 20px;
+  }
+
+  .simutu-landing .lp-nav-inner {
+    min-height: 75px;
+    gap: 10px;
+  }
+
+  .simutu-landing .lp-logo {
+    width: 52px;
+    height: 52px;
+    min-width: 52px;
+  }
+
+  .simutu-landing .lp-brand-title {
+    font-size: 17px;
+  }
+
+  .simutu-landing .lp-brand small {
+    font-size: 9px;
+  }
+
+  .simutu-landing .lp-nav-actions {
+    gap: 8px;
+  }
+
+  .simutu-landing .lp-section {
+    padding: 65px 0;
+  }
+
+  .simutu-landing .lp-hero {
+    min-height: 650px;
+    padding: 65px 0 120px;
+  }
+
+  .simutu-landing .lp-hero h1 {
+    font-size: 43px;
+    letter-spacing: -1px;
+  }
+
+  .simutu-landing .lp-hero h1 span {
+    font-size: 39px;
+  }
+
+  .simutu-landing .lp-hero-eyebrow {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+  }
+
+  .simutu-landing .lp-hero-description {
+    font-size: 14px;
+    line-height: 1.9;
+  }
+
+  .simutu-landing .lp-hero-caption {
+    font-size: 10px;
+  }
+
+  .simutu-landing .lp-video-label {
+    display: none;
+  }
+
+  .simutu-landing .lp-video-control {
+    right: 20px;
+    bottom: 60px;
+  }
+
+  .simutu-landing .lp-stats {
+    padding: 20px 12px;
+    gap: 20px 10px;
+  }
+
+  .simutu-landing .lp-stat {
+    gap: 10px;
+    padding: 8px 12px;
+  }
+
+  .simutu-landing .lp-stat-icon {
+    width: 42px;
+    height: 42px;
+  }
+
+  .simutu-landing .lp-stat strong {
+    font-size: 21px;
+  }
+
+  .simutu-landing .lp-stat span {
+    font-size: 10px;
+  }
+
+  .simutu-landing .lp-feature-grid,
+  .simutu-landing .lp-agenda-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .simutu-landing .lp-stage-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .simutu-landing .lp-stage-card {
+    min-height: 330px;
+    padding: 20px;
+  }
+
+  .simutu-landing .lp-public-banner {
+    flex-wrap: wrap;
+    padding: 23px;
+  }
+
+  .simutu-landing .lp-public-banner .lp-btn {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .simutu-landing .lp-security {
+    flex-wrap: wrap;
+    padding: 20px;
+  }
+
+  .simutu-landing .lp-security .lp-btn {
+    width: 100%;
+  }
+
+  .simutu-landing .lp-section-heading {
+    margin-bottom: 35px;
+  }
+
+  .simutu-landing .lp-section-heading h2 {
+    font-size: 30px;
+  }
+
+  .simutu-landing .lp-section-heading p {
+    font-size: 14px;
+  }
+
+  .simutu-landing .lp-footer-grid {
+    gap: 30px;
+  }
+
+  .simutu-landing .lp-footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}
+
+/* =========================================
+   RESPONSIVE HP KECIL
+========================================= */
+
+@media (max-width: 480px) {
+  .simutu-landing .lp-container {
+    padding: 0 16px;
+  }
+
+  .simutu-landing .lp-nav-inner {
+    min-height: 68px;
+  }
+
+  .simutu-landing .lp-logo {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+  }
+
+  .simutu-landing .lp-brand {
+    gap: 7px;
+  }
+
+  .simutu-landing .lp-brand-title {
+    font-size: 14px;
+  }
+
+  .simutu-landing .lp-brand small {
+    font-size: 8px;
+  }
+
+  .simutu-landing .lp-version {
+    display: none;
+  }
+
+  .simutu-landing .lp-nav-actions .lp-btn {
+    min-height: 36px;
+    padding: 8px 11px;
+    font-size: 11px;
+  }
+
+  .simutu-landing .lp-menu-toggle {
+    width: 36px;
+    height: 36px;
+  }
+
+  .simutu-landing .lp-hero {
+    min-height: 650px;
+    padding: 55px 0 115px;
+  }
+
+  .simutu-landing .lp-hero h1 {
+    font-size: 33px;
+    line-height: 1.25;
+  }
+
+  .simutu-landing .lp-hero h1 span {
+    font-size: 31px;
+  }
+
+  .simutu-landing .lp-hero-badge {
+    padding: 7px 12px;
+    font-size: 10px;
+  }
+
+  .simutu-landing .lp-hero-description {
+    font-size: 13px;
+  }
+
+  .simutu-landing .lp-hero-actions {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .simutu-landing .lp-hero-actions .lp-btn {
+    width: 100%;
+    max-width: 310px;
+    min-height: 46px;
+    font-size: 12px;
+  }
+
+  .simutu-landing .lp-stat {
+    padding: 6px;
+    gap: 8px;
+  }
+
+  .simutu-landing .lp-stat-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+  }
+
+  .simutu-landing .lp-stat-icon svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .simutu-landing .lp-stat strong {
+    font-size: 17px;
+  }
+
+  .simutu-landing .lp-stat span {
+    font-size: 9px;
+  }
+
+  .simutu-landing .lp-stage-grid,
+  .simutu-landing .lp-portal-grid,
+  .simutu-landing .lp-footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .simutu-landing .lp-stage-card {
+    min-height: 290px;
+  }
+
+  .simutu-landing .lp-portal-card {
+    padding: 21px;
+  }
+
+  .simutu-landing .lp-search-count {
+    display: none;
+  }
+
+  .simutu-landing .lp-search-box input {
+    font-size: 12px;
+  }
+}
+
+/* =========================================
+   AKSESIBILITAS
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .simutu-landing *,
+  .simutu-landing *::before,
+  .simutu-landing *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .simutu-landing .lp-hero-video-wrapper,
+  .simutu-landing .lp-video-control {
+    display: none;
+  }
+}
