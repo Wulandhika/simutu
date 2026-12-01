@@ -6,15 +6,24 @@ const cors = require("cors");
 const helmet = require("helmet");
 const pool = require("./config/database");
 
-// Import routes
-const authRoutes = require("./routes/authRoutes");
+// ==============================
+// IMPORT ROUTES
+// ==============================
 
-// Validasi JWT Secret
+const authRoutes = require("./routes/authRoutes");
+const userRoutes = require("./routes/userRoutes");
+
+// ==============================
+// VALIDASI JWT SECRET
+// ==============================
+
 if (
     !process.env.JWT_SECRET ||
     !/^[a-f0-9]{128}$/i.test(process.env.JWT_SECRET)
 ) {
-    throw new Error("JWT_SECRET belum dikonfigurasi dengan benar");
+    throw new Error(
+        "JWT_SECRET belum dikonfigurasi dengan benar"
+    );
 }
 
 // Inisialisasi Express
@@ -74,7 +83,28 @@ app.get("/api/health", async (req, res) => {
 // AUTHENTICATION ROUTES
 // ==============================
 
+// Login dan profil pengguna
 app.use("/api/auth", authRoutes);
+
+// ==============================
+// USER MANAGEMENT ROUTES
+// ==============================
+
+// Manajemen pengguna dan role
+// Khusus Super Admin
+app.use("/api", userRoutes);
+
+// ==============================
+// MASTER DATA ROUTES
+// ==============================
+
+// Route Fakultas (belum dibuat)
+
+// Route Program Studi (belum dibuat)
+
+// Route Unit Kerja (belum dibuat)
+
+// Route Periode Mutu (belum dibuat)
 
 // ==============================
 // API PPEPP
@@ -89,6 +119,12 @@ app.use("/api/auth", authRoutes);
 // Route Pengendalian (belum dibuat)
 
 // Route Peningkatan (belum dibuat)
+
+// ==============================
+// PUBLIC API
+// ==============================
+
+// Informasi publik (belum dibuat)
 
 // ==============================
 // 404 NOT FOUND
@@ -112,13 +148,22 @@ app.use((error, req, res, next) => {
         return next(error);
     }
 
-    const status = error.status === 400 ? 400 : 500;
+    const errorStatus = error.status || error.statusCode;
+
+    const status =
+        Number.isInteger(errorStatus) &&
+        errorStatus >= 400 &&
+        errorStatus < 500
+            ? errorStatus
+            : 500;
 
     res.status(status).json({
         success: false,
-        message: status === 400
-            ? "Format permintaan tidak valid"
-            : "Terjadi kesalahan pada server"
+        message: status === 413
+            ? "Ukuran permintaan terlalu besar"
+            : status < 500
+                ? "Permintaan tidak valid"
+                : "Terjadi kesalahan pada server"
     });
 });
 
@@ -129,11 +174,14 @@ app.use((error, req, res, next) => {
 const PORT = process.env.PORT || 5000;
 
 app.listen(PORT, () => {
-    console.log("=================================");
-    console.log("SIMUTU UIS BACKEND");
-    console.log("=================================");
-    console.log(`Server : http://localhost:${PORT}`);
-    console.log(`Health : http://localhost:${PORT}/api/health`);
-    console.log(`Login  : http://localhost:${PORT}/api/auth/login`);
-    console.log("=================================");
+    console.log("========================================");
+    console.log("         SIMUTU UIS BACKEND");
+    console.log("========================================");
+    console.log(`Server  : http://localhost:${PORT}`);
+    console.log(`Health  : http://localhost:${PORT}/api/health`);
+    console.log(`Login   : http://localhost:${PORT}/api/auth/login`);
+    console.log(`Profile : http://localhost:${PORT}/api/auth/me`);
+    console.log(`Users   : http://localhost:${PORT}/api/users`);
+    console.log(`Roles   : http://localhost:${PORT}/api/roles`);
+    console.log("========================================");
 });

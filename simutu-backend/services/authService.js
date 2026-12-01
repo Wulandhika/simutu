@@ -89,6 +89,7 @@ async function login(email, password) {
 }
 
 module.exports = {
-  login,
-  getUserRoles
+    login,
+    getUserRoles,
+    allowedRoles
 };
